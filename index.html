@@ -75,7 +75,7 @@ aside small{color:var(--mute);display:block;margin-top:4px;font-size:14px}
       <h2>How many balls are in this jar?</h2>
       <p>Don't count. Trust your gut, and send one number.</p>
       <div class="qrbox"><div id="qr"></div><div class="url" id="url" hidden>Add your form link in Settings</div></div>
-      <div class="count"><b id="n1">0</b> guesses in</div>
+      <div class="count"><b id="n1">0</b> <span id="n1w">guesses</span> in</div>
     </div>
   </section>
   <section class="stage" id="s2">
@@ -157,7 +157,7 @@ function chart(svg,showLines){
 }
 function render(){
   const g=all(),st=stats(g),T=TRUE();
-  $("n1").textContent=g.length;$("status").textContent=g.length?`${g.length} guesses`+(sheetErr?" (sheet: "+sheetErr+")":""):(sheetErr?"Sheet: "+sheetErr:"No guesses yet");
+  $("n1").textContent=g.length;$("n1w").textContent=g.length===1?"guess":"guesses";$("status").textContent=g.length?`${g.length} ${g.length===1?"guess":"guesses"}`+(sheetErr?" (sheet: "+sheetErr+")":""):(sheetErr?"Sheet: "+sheetErr:"No guesses yet");
   $("spread").textContent=g.length?`${fmt(st.min)} to ${fmt(st.max)}`:"no guesses";
   $("avg").textContent=fmt(st.avg);$("truth").textContent=fmt(T);$("beat").textContent=Math.round(st.beat*100)+"%";
   $("foot").textContent=g.length?`Median guess ${fmt(st.med)}. `+(st.wild?`${st.wild} wild guess${st.wild>1?"es":""} above ${fmt(5*T)} left out of the average and the chart.`:"")+" Galton saw the same at a 1907 country fair: 787 guesses of an ox's weight, and the crowd's middle guess was within 1%.":"";
